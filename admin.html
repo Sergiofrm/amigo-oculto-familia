@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎁 Painel do Organizador</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    padding:40px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.header p{
+    opacity:.8;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    padding:20px;
+    backdrop-filter:blur(10px);
+}
+
+.nome{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.botoes{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+}
+
+.btn{
+    text-decoration:none;
+    text-align:center;
+    border:none;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+    border-radius:10px;
+    padding:12px;
+}
+
+.abrir{
+    background:#2563eb;
+}
+
+.copiar{
+    background:#16a34a;
+}
+
+.whatsapp{
+    background:#25d366;
+}
+
+.btn:hover{
+    opacity:.9;
+}
+
+.toast{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#16a34a;
+    padding:15px 20px;
+    border-radius:10px;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎁 Painel do Organizador</h1>
+        <p>Envie os links individuais para cada participante</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+</div>
+
+<div class="toast" id="toast">
+✅ Link copiado
+</div>
+
+<script>
+
+const participantes = [
+    {id:1,nome:'Jaime'},
+    {id:2,nome:'Rhavi'},
+    {id:3,nome:'Yan'},
+    {id:4,nome:'Sérgio'},
+    {id:5,nome:'Maria'},
+    {id:6,nome:'Dari'},
+    {id:7,nome:'Drica'},
+    {id:8,nome:'Tia Nem'}
+];
+
+const grid = document.getElementById('grid');
+
+participantes.forEach(p => {
+
+    const link = `pag_amigo.html?id=${p.id}`;
+
+    const mensagem =
+`🎁 Olá ${p.nome}!
+
+Seu amigo oculto já está pronto.
+
+Acesse:
+${link}`;
+
+    const card = document.createElement('div');
+
+    card.className = 'card';
+
+    card.innerHTML = `
+        <div class="nome">${p.nome}</div>
+
+        <div class="botoes">
+
+            <a
+                class="btn abrir"
+                href="${link}"
+                target="_blank">
+                Abrir
+            </a>
+
+            <button
+                class="btn copiar"
+                onclick="copiar('${link}')">
+                Copiar
+            </button>
+
+            <a
+                class="btn whatsapp"
+                target="_blank"
+                href="https://wa.me/?text=${encodeURIComponent(mensagem)}">
+                WhatsApp
+            </a>
+
+        </div>
+    `;
+
+    grid.appendChild(card);
+
+});
+
+function copiar(link){
+
+    navigator.clipboard.writeText(link);
+
+    const toast =
+    document.getElementById('toast');
+
+    toast.style.display='block';
+
+    setTimeout(()=>{
+        toast.style.display='none';
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
