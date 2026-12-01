@@ -263,51 +263,25 @@ h1{
 
 </div>
 
+<!-- MANTENHA TODO O SEU HTML ATUAL E APENAS SUBSTITUA O BLOCO <script> POR ESTE -->
+
 <script>
 
 const participantes = {
 
-    1:{
-        nome:"Jaime",
-        amigo:"Rhavi"
-    },
-
-    2:{
-        nome:"Rhavi",
-        amigo:"Yan"
-    },
-
-    3:{
-        nome:"Yan",
-        amigo:"Jaime"
-    },
-
-    4:{
-        nome:"Sérgio",
-        amigo:"Maria"
-    },
-
-    5:{
-        nome:"Maria",
-        amigo:"Dari"
-    },
-
-    6:{
-        nome:"Dari",
-        amigo:"Drica"
-    },
-
-    7:{
-        nome:"Drica",
-        amigo:"Tia Nem"
-    },
-
-    8:{
-        nome:"Tia Nem",
-        amigo:"Sérgio"
-    }
+    1:{ nome:"Jaime", amigo:"Rhavi" },
+    2:{ nome:"Rhavi", amigo:"Yan" },
+    3:{ nome:"Yan", amigo:"Jaime" },
+    4:{ nome:"Sérgio", amigo:"Maria" },
+    5:{ nome:"Maria", amigo:"Dari" },
+    6:{ nome:"Dari", amigo:"Drica" },
+    7:{ nome:"Drica", amigo:"Tia Nem" },
+    8:{ nome:"Tia Nem", amigo:"Sérgio" }
 
 };
+
+let iniciou = false;
+let presenteAberto = false;
 
 function getId(){
 
@@ -319,21 +293,21 @@ function getId(){
 
 function iniciar(){
 
+    if(iniciou){
+        return;
+    }
+
+    iniciou = true;
+
     let contador = 5;
 
-    document.getElementById("intro").innerHTML =
-    `
-        <div
-            id="contador"
-            class="countdown">
-
+    document.getElementById("intro").innerHTML = `
+        <div id="contador" class="countdown">
             5
-
         </div>
     `;
 
-    const timer =
-    setInterval(()=>{
+    const timer = setInterval(()=>{
 
         contador--;
 
@@ -345,17 +319,17 @@ function iniciar(){
             clearInterval(timer);
 
             mostrarPresente();
+
         }
 
     },1000);
+
 }
 
 function mostrarPresente(){
 
-    document.getElementById("intro")
-    .innerHTML =
+    document.getElementById("intro").innerHTML = `
 
-    `
         <div
             class="gift"
             id="gift">
@@ -370,22 +344,50 @@ function mostrarPresente(){
 
         </div>
 
-        <p>Clique no presente 🎁</p>
+        <p>
+            Clique no presente 🎁
+            <br>
+            <small>
+                (ou aguarde alguns segundos)
+            </small>
+        </p>
+
     `;
 
-    document
-    .getElementById("gift")
-    .addEventListener(
+    const gift =
+    document.getElementById("gift");
+
+    gift.addEventListener(
         "click",
         abrirPresente
     );
+
+    setTimeout(()=>{
+
+        if(!presenteAberto){
+
+            abrirPresente();
+
+        }
+
+    },5000);
 
 }
 
 function abrirPresente(){
 
+    if(presenteAberto){
+        return;
+    }
+
+    presenteAberto = true;
+
     const gift =
     document.getElementById("gift");
+
+    if(!gift){
+        return;
+    }
 
     gift.classList.add("open");
 
@@ -406,9 +408,7 @@ function revelarResultado(){
     if(!pessoa){
 
         document.getElementById("intro")
-        .innerHTML =
-
-        `
+        .innerHTML = `
             <h2>
                 ❌ Link inválido
             </h2>
@@ -425,15 +425,14 @@ function revelarResultado(){
 
     document.getElementById("titulo")
     .innerHTML =
-
     `Olá, ${pessoa.nome}!`;
 
     document.getElementById("amigo")
     .innerHTML =
-
     `🎉 ${pessoa.amigo} 🎉`;
 
     criarConfetes();
+
 }
 
 function criarConfetes(){
@@ -449,8 +448,13 @@ function criarConfetes(){
         Math.random()*100 + "vw";
 
         c.style.background =
-        ["#ef4444","#22c55e","#3b82f6","#facc15","#a855f7"]
-        [Math.floor(Math.random()*5)];
+        [
+            "#ef4444",
+            "#22c55e",
+            "#3b82f6",
+            "#facc15",
+            "#a855f7"
+        ][Math.floor(Math.random()*5)];
 
         c.style.animationDuration =
         (Math.random()*3 + 2) + "s";
@@ -462,10 +466,25 @@ function criarConfetes(){
             c.remove();
 
         },5000);
+
     }
+
+}
+
+window.onload = function(){
+
+    setTimeout(()=>{
+
+        if(!iniciou){
+
+            iniciar();
+
+        }
+
+    },5000);
+
 }
 
 </script>
-
 </body>
 </html>
